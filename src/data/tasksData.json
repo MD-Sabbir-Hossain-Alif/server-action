@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "title": "Design homepage layout",
+        "description": "Create wireframe and UI design for homepage",
+        "status": "pending",
+        "priority": "high",
+        "dueDate": "2026-04-25"
+    },
+    {
+        "id": 2,
+        "title": "Setup authentication",
+        "description": "Implement login and signup with JWT",
+        "status": "in-progress",
+        "priority": "high",
+        "dueDate": "2026-04-27"
+    },
+    {
+        "id": 3,
+        "title": "Create API endpoints",
+        "description": "Build REST API for tasks CRUD operations",
+        "status": "pending",
+        "priority": "medium",
+        "dueDate": "2026-04-30"
+    },
+    {
+        "id": 4,
+        "title": "Fix responsive issues",
+        "description": "Ensure UI works on mobile and tablet devices",
+        "status": "in-progress",
+        "priority": "low",
+        "dueDate": "2026-05-02"
+    },
+    {
+        "id": 5,
+        "title": "Deploy project",
+        "description": "Deploy app to production server",
+        "status": "pending",
+        "priority": "high",
+        "dueDate": "2026-05-05"
+    }
+]
