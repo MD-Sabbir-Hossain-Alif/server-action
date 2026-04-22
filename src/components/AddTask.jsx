@@ -1,8 +1,17 @@
 "use client";
 import { CirclePlus } from "@gravity-ui/icons";
-import { Button, Input, Label, Modal, Surface, TextField } from "@heroui/react";
+import {
+    Button,
+    Input,
+    Label,
+    Modal,
+    Surface,
+    TextField,
+    ListBox,
+    Select,
+} from "@heroui/react";
 
-const AddTask = () => {
+const AddTask = ({ createTask }) => {
     return (
         <Modal>
             <Button variant="secondary">Add a Task</Button>
@@ -18,54 +27,120 @@ const AddTask = () => {
                         </Modal.Header>
                         <Modal.Body className="p-6">
                             <Surface variant="default">
-                                <form className="flex flex-col gap-4">
+                                <form
+                                    action={createTask}
+                                    className="flex flex-col gap-4"
+                                >
                                     <TextField
                                         className="w-full"
-                                        name="name"
+                                        name="title"
                                         type="text"
                                     >
-                                        <Label>Name</Label>
-                                        <Input placeholder="Enter your name" />
+                                        <Label>Title</Label>
+                                        <Input placeholder="Enter your title" />
                                     </TextField>
                                     <TextField
                                         className="w-full"
-                                        name="email"
-                                        type="email"
+                                        name="description"
+                                        type="text"
                                     >
-                                        <Label>Email</Label>
-                                        <Input placeholder="Enter your email" />
+                                        <Label>Description</Label>
+                                        <Input placeholder="Enter your description" />
                                     </TextField>
+
+                                    <Select
+                                        name="status"
+                                        className="w-[256px]"
+                                        placeholder="Select one"
+                                    >
+                                        <Label>Status</Label>
+                                        <Select.Trigger>
+                                            <Select.Value />
+                                            <Select.Indicator />
+                                        </Select.Trigger>
+                                        <Select.Popover>
+                                            <ListBox>
+                                                <ListBox.Item
+                                                    id="pending"
+                                                    textValue="pending"
+                                                >
+                                                    pending
+                                                    <ListBox.ItemIndicator />
+                                                </ListBox.Item>
+                                                <ListBox.Item
+                                                    id="in-progress"
+                                                    textValue="in-progress"
+                                                >
+                                                    in-progress
+                                                    <ListBox.ItemIndicator />
+                                                </ListBox.Item>
+                                                <ListBox.Item
+                                                    id="completed"
+                                                    textValue="completed"
+                                                >
+                                                    completed
+                                                    <ListBox.ItemIndicator />
+                                                </ListBox.Item>
+                                            </ListBox>
+                                        </Select.Popover>
+                                    </Select>
+
+                                    <Select
+                                        name="priority"
+                                        className="w-[256px]"
+                                        placeholder="Select one"
+                                    >
+                                        <Label>Priority</Label>
+                                        <Select.Trigger>
+                                            <Select.Value />
+                                            <Select.Indicator />
+                                        </Select.Trigger>
+                                        <Select.Popover>
+                                            <ListBox>
+                                                <ListBox.Item
+                                                    id="low"
+                                                    textValue="Low"
+                                                >
+                                                    Low
+                                                    <ListBox.ItemIndicator />
+                                                </ListBox.Item>
+                                                <ListBox.Item
+                                                    id="medium"
+                                                    textValue="Medium"
+                                                >
+                                                    Medium
+                                                    <ListBox.ItemIndicator />
+                                                </ListBox.Item>
+                                                <ListBox.Item
+                                                    id="high"
+                                                    textValue="High"
+                                                >
+                                                    High
+                                                    <ListBox.ItemIndicator />
+                                                </ListBox.Item>
+                                            </ListBox>
+                                        </Select.Popover>
+                                    </Select>
+
                                     <TextField
                                         className="w-full"
-                                        name="phone"
-                                        type="tel"
+                                        name="dueDate"
                                     >
-                                        <Label>Phone</Label>
-                                        <Input placeholder="Enter your phone number" />
+                                        <Label>Due Date</Label>
+                                        <Input placeholder="Enter your dueDate" />
                                     </TextField>
-                                    <TextField
-                                        className="w-full"
-                                        name="company"
-                                    >
-                                        <Label>Company</Label>
-                                        <Input placeholder="Enter your company name" />
-                                    </TextField>
-                                    <TextField
-                                        className="w-full"
-                                        name="message"
-                                    >
-                                        <Label>Message</Label>
-                                        <Input placeholder="Enter your message" />
-                                    </TextField>
+                                    <Modal.Footer>
+                                        <Button
+                                            slot="close"
+                                            variant="secondary"
+                                        >
+                                            Cancel
+                                        </Button>
+                                        <Button type="submit">Submit</Button>
+                                    </Modal.Footer>
                                 </form>
                             </Surface>
                         </Modal.Body>
-                        <Modal.Footer>
-                            <Button slot="close" variant="secondary">
-                                Cancel
-                            </Button>
-                            <Button slot="close">Add</Button>
-                        </Modal.Footer>
                     </Modal.Dialog>
                 </Modal.Container>
             </Modal.Backdrop>
